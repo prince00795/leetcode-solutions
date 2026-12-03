@@ -1,17 +1,19 @@
 class Solution {
 public:
-     
-    int helper(int m,int n,int start, int end,vector<vector<int>>& arr,vector<vector<int>>&dp){
-        if(start>=m || end>=n) return 0;
-        if(arr[start][end]==1) return 0;
-         if(start==m-1 && end==n-1) return 1;
-         if(dp[start][end]!=-1) return dp[start][end];
-        return dp[start][end]= helper(m,n,start+1,end,arr,dp) +helper(m,n,start,end+1,arr,dp);
+    vector<vector<int>>dp;
+    int solve(vector<vector<int>>& obstacleGrid,int m,int n){
+        if(m<0 || n<0) return 0;
+        if( obstacleGrid[m][n]==1) return 0;
+        if(m==0 and n==0) return 1;
+        if(dp[m][n]!=-1) return dp[m][n];
+         return dp[m][n]=solve(obstacleGrid,m-1,n)+solve(obstacleGrid,m,n-1); 
+
     }
-    int uniquePathsWithObstacles(vector<vector<int>>& arr) {
-        int m=arr.size();
-        int n=arr[0].size();
-      vector<vector<int>> dp(m, vector<int>(n, -1));
-        return helper(m,n,0,0,arr,dp);
+    int uniquePathsWithObstacles(vector<vector<int>>& obstacleGrid) {
+        int m= obstacleGrid.size();
+        int n= obstacleGrid[0].size();
+        dp.resize(m,vector<int>(n,-1));
+
+        return solve(obstacleGrid,m-1,n-1);
     }
 };
