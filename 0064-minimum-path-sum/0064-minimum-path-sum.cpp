@@ -1,16 +1,19 @@
 class Solution {
 public:
-       int dp[205][205];
-    int helper(vector<vector<int>>&arr,int n,int m,int i,int j){
-         if(i==n-1 && j==m-1) return arr[i][j];
-         if(dp[i][j]!=-1) return dp[i][j];
-         if(i>=n || j>=m) return INT_MAX;
-         return dp[i][j]= arr[i][j]+ min(helper(arr,n,m,i+1,j),helper(arr,n,m,i,j+1));
+    vector<vector<int>>dp;
+    int solve(vector<vector<int>>& grid,int m,int n){
+        if(m<0 || n<0) return INT_MAX;
+        if(m==0 && n==0) return grid[0][0];
+        if(dp[m][n]!=-1) return dp[m][n];
+        return dp[m][n]= grid[m][n]+ min(solve(grid,m-1,n),solve(grid,m,n-1));
+      
     }
-    int minPathSum(vector<vector<int>>& arr) {
-        int n=arr.size();
-        int m=arr[0].size();
-        memset(dp,-1,sizeof dp);
-        return helper(arr,n,m,0,0);
+    int minPathSum(vector<vector<int>>& grid) {
+       
+        int m=grid.size();
+        int n=grid[0].size();
+         dp.resize(m,vector<int>(n,-1));
+        return solve(grid,m-1,n-1);
+         
     }
 };
