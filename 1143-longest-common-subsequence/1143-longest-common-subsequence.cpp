@@ -1,14 +1,20 @@
 class Solution {
 public:
     vector<vector<int>>dp;
-    int helper(string &t1, string &t2,int i,int j){
-        if(i>=t1.length() || j>=t2.length()) return 0;
-        if(dp[i][j]!=-1) return dp[i][j];
-        if(t1[i]==t2[j]) return dp[i][j]= 1+helper(t1,t2,i+1,j+1);
-        else return dp[i][j]= max(helper(t1,t2,i+1,j),helper(t1,t2,i,j+1));
+    int solve(string &text1, string &text2,int m,int n){
+        if(m<0 || n<0) return 0;
+    int ans1=0;
+    int ans2=0;
+    if(dp[m][n]!=-1) return dp[m][n];
+     if(text1[m]==text2[n])  ans1= 1+ solve(text1, text2,m-1,n-1);
+     else if(text1[m]!=text2[n])  ans2= max(solve(text1, text2,m-1,n),solve(text1, text2,m,n-1));
+     return dp[m][n]=ans1+ans2;
     }
-    int longestCommonSubsequence(string t1, string t2) {
-         dp.resize(t1.length(),vector<int>( t2.length(),-1));
-        return helper(t1,t2,0,0);
+    int longestCommonSubsequence(string text1, string text2) {
+        int m=text1.size();
+        int n=text2.size();
+        dp.resize(m,vector<int>(n,-1));
+        return solve(text1,text2,m-1,n-1);
+        
     }
 };
